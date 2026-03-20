@@ -41,9 +41,9 @@ createGridButton.addEventListener("click", () => {
     );
 
     if (
-      userGridSizeInput < 0 ||
+      userGridSizeInput <= 0 ||
       userGridSizeInput > 100 ||
-      typeof userGridSizeInput !== "number"
+      isNaN(userGridSizeInput)
     ) {
       alert("Invalid input.");
     } else {
