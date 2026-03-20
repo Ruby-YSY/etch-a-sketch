@@ -18,20 +18,18 @@ createGrid(gridSize, totalCells);
 handleHoverEvent();
 
 function handleHoverEvent() {
-  const gridItems = document.querySelectorAll(".grid-item");
-
-  gridItems.forEach((grid) => {
-    grid.addEventListener("mouseover", (event) => {
+  gridContainer.addEventListener("mouseover", (event) => {
+    if (event.target.classList.contains("grid-item")) {
       event.target.style.backgroundColor = getRandomColor();
-    });
+    }
   });
+}
 
-  function getRandomColor() {
-    const r = Math.floor(Math.random() * 256);
-    const g = Math.floor(Math.random() * 256);
-    const b = Math.floor(Math.random() * 256);
-    return `rgb(${r}, ${g}, ${b})`;
-  }
+function getRandomColor() {
+  const r = Math.floor(Math.random() * 256);
+  const g = Math.floor(Math.random() * 256);
+  const b = Math.floor(Math.random() * 256);
+  return `rgb(${r}, ${g}, ${b})`;
 }
 
 const createGridButton = document.querySelector("button");
@@ -43,8 +41,8 @@ createGridButton.addEventListener("click", () => {
     );
 
     if (
-      userGridSizeInput < 0 &&
-      userGridSizeInput > 100 &&
+      userGridSizeInput < 0 ||
+      userGridSizeInput > 100 ||
       typeof userGridSizeInput !== "number"
     ) {
       alert("Invalid input.");
