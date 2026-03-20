@@ -49,7 +49,6 @@ createGridButton.addEventListener("click", () => {
     } else {
       gridContainer.replaceChildren();
       createGrid(userGridSizeInput, Math.pow(userGridSizeInput, 2));
-      handleHoverEvent();
       break;
     }
   }
