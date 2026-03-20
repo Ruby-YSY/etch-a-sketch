@@ -4,7 +4,12 @@
   box-sizing: border-box;
 }
 
+body {
+  background-color: #212121;
+}
+
 .container {
+  background-color: #bebab4;
   display: flex;
   flex-wrap: wrap;
   width: 960px;
@@ -17,4 +22,9 @@
   width: 0;
   height: 0;
   border: 1px solid #ccc;
+}
+
+button {
+  display: block;
+  margin: 20px auto;
 }
